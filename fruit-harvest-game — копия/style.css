@@ -1,0 +1,228 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #2c3e50; 
+    font-family: Arial, sans-serif;
+    color: #fff;
+    overflow: hidden; 
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background-color: #f0f8ff;
+    
+    /* Улучшенная декоративная рамка (имитация дерева) */
+    border: 15px solid #8B4513; 
+    border-radius: 15px; 
+    
+    box-shadow: 
+        0 0 0 5px #CD853F, 
+        0 15px 30px rgba(0, 0, 0, 0.7); 
+        
+    overflow: hidden; 
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- UI Элементы и Экраны --- */
+.hidden {
+    display: none !important;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    text-align: center;
+    padding: 15px; /* Уменьшен padding */
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.screen h1, .screen h2 {
+    margin-bottom: 15px; /* Уменьшен отступ */
+    color: #4CAF50; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Объемные кнопки (Уменьшен размер) */
+.screen button {
+    padding: 10px 20px; /* Уменьшен padding */
+    margin: 10px; /* Уменьшен margin */
+    font-size: 18px; /* Уменьшен шрифт */
+    cursor: pointer;
+    background-color: #FF9800; 
+    color: #4A3A2C; 
+    border: 3px solid #E65100; /* Уменьшен border */
+    border-radius: 8px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-weight: bold;
+    box-shadow: 0 6px 0 0 #E65100; /* Уменьшена тень */
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5); 
+}
+
+.screen button:hover {
+    background-color: #FFB74D;
+    transform: translateY(-3px); /* Уменьшено смещение */
+    box-shadow: 0 9px 8px rgba(0, 0, 0, 0.3), 0 3px 0 0 #E65100; 
+}
+
+.high-score {
+    margin-top: 15px;
+    font-size: 1em; /* Уменьшен шрифт */
+    color: #FFEB3B;
+}
+
+/* Стили для экрана "Как играть" */
+#how-to-play-screen h3 {
+    color: #FF9800;
+    margin-top: 15px;
+}
+#how-to-play-screen ul {
+    text-align: left;
+    max-width: 350px; /* Уменьшена ширина */
+    margin: 8px auto;
+    list-style: none;
+    padding-left: 0;
+    font-size: 0.95em; /* Немного уменьшен шрифт */
+}
+#how-to-play-screen ul li {
+    margin-bottom: 4px;
+    padding-left: 1.2em;
+    text-indent: -1.2em;
+}
+#how-to-play-screen ul li::before {
+    content: "• ";
+    color: #4CAF50; 
+    font-weight: bold;
+    display: inline-block;
+    width: 1.2em;
+}
+
+/* Панель UI в игре (Уменьшена) */
+#game-ui {
+    position: absolute;
+    top: 10px; /* Сдвинуто выше */
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: #FFF; 
+    background-color: rgba(76, 175, 80, 0.95); 
+    font-size: 18px; /* Уменьшен шрифт */
+    font-weight: bold;
+    z-index: 5;
+    padding: 8px 15px; /* Уменьшен padding */
+    border-radius: 8px;
+    border: 2px solid #388E3C; /* Уменьшен border */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); 
+    text-shadow: 1px 1px 2px #000;
+}
+#game-ui > div {
+    padding: 0 8px;
+}
+
+/* --- Эффекты (без изменений) --- */
+.shake {
+    animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+@keyframes shake {
+ 10%, 90% { transform: translate3d(-1px, 0, 0); }
+ 20%, 80% { transform: translate3d(2px, 0, 0); }
+ 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+ 40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.pulse {
+    animation: pulse 0.5s ease-out;
+}
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); }
+    50% { transform: scale(1.02); box-shadow: 0 0 30px #4CAF50; }
+    100% { transform: scale(1); box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); }
+}
+
+.slow-motion-active {
+    box-shadow: 0 0 30px 10px rgba(0, 255, 0, 0.7) !important; 
+    transition: box-shadow 0.5s ease-in-out;
+}
+
+/* Индикатор бонуса (Уменьшен размер) */
+#bonus-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 20px; /* Уменьшен padding */
+    background-color: rgba(0, 255, 0, 0.9); 
+    color: #111;
+    font-size: 20px; /* Уменьшен шрифт */
+    font-weight: bold;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    z-index: 1000; 
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
+    transition: opacity 0.3s;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+#bonus-indicator.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Мобильное управление (Уменьшено) */
+#mobile-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: none; 
+    justify-content: space-between;
+    padding: 8px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+#mobile-controls button {
+    padding: 15px; /* Уменьшен padding */
+    font-size: 20px; /* Уменьшен шрифт */
+    width: 45%;
+    background-color: rgba(50, 50, 50, 0.7);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none; 
+}
+
+/* Медиа-запрос для мобильных устройств */
+@media (max-width: 850px) {
+    #game-container {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+    }
+}

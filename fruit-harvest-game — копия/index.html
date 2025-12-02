@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Harvest Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <div id="game-ui">
+            <div>Счет: <span id="score-value">0</span></div>
+            <div>Уровень: <span id="level-value">1</span></div>
+            <div>Жизни: <span id="lives-value">❤️❤️❤️</span></div>
+        </div>
+
+        <div id="bonus-indicator" class="hidden">
+            ⏳ SLOW MOTION ACTIVE!
+        </div>
+
+        <div id="menu-screen" class="screen">
+            <h1>🍎 Сбор Урожая</h1>
+            <p>Собери как можно больше фруктов, избегая камней.</p>
+            <button id="start-btn">Начать игру</button>
+            <button id="instructions-btn">Как играть</button>
+            <div class="high-score">
+                Лучший счет: <span id="high-score-value">0</span>
+            </div>
+        </div>
+
+        <div id="pause-screen" class="screen hidden">
+            <h2>Пауза</h2>
+            <button id="pause-resume-btn">Продолжить (Пробел)</button>
+        </div>
+
+        <div id="how-to-play-screen" class="screen hidden">
+            <h2>❓ Как играть</h2>
+            <p>Используйте клавиши **Стрелка влево** / **Стрелка вправо** или кнопки на экране, чтобы двигать корзинку.</p>
+            
+            <div class="rules-list">
+                <h3>🍎 Цели:</h3>
+                <ul>
+                    <li>**Фрукты (Яблоко, Банан, Апельсин):** Приносят очки. Соберите 150 очков для перехода на следующий уровень.</li>
+                    <li>**Кристалл (Синий/Бирюзовый):** Активирует замедление времени на 5 секунд.</li>
+                </ul>
+                <h3>💥 Опасности:</h3>
+                <ul>
+                    <li>**Камень:** Отнимает одну жизнь.</li>
+                    <li>**Промах:** Пропущенный фрукт (но не бонус) отнимает одну жизнь.</li>
+                </ul>
+                <p>Когда жизни закончатся, игра окончена!</p>
+            </div>
+
+            <button id="instructions-back-btn">Назад в меню</button>
+        </div>
+
+        <div id="gameover-screen" class="screen hidden">
+            <h2>Игра Окончена!</h2>
+            <p>Ваш счет: <span id="final-score-value">0</span></p>
+            <button id="gameover-restart-btn">Начать заново</button>
+        </div>
+
+        <div id="mobile-controls">
+            <button id="left-btn">◀️</button>
+            <button id="right-btn">▶️</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
